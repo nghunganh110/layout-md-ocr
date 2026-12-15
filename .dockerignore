@@ -1,0 +1,11 @@
+/.git/
+/.idea/
+/.venv/
+/input/
+/input.*
+/output/
+/output.*
+node_modules
+__pycache__
+.env
+docker-compose.yaml

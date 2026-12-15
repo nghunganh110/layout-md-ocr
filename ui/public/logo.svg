@@ -1,0 +1,14 @@
+<svg width="192" height="192" viewBox="0 0 192 192" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Page background -->
+  <rect x="12" y="12" width="168" height="168" rx="12" fill="white" stroke="#3B82F6" stroke-width="12"/>
+  
+  <!-- Page fold corner -->
+  <path d="M156 12 L156 48 L120 12 Z" fill="#E5E7EB"/>
+  
+  <!-- Text lines -->
+  <rect x="36" y="48" width="96" height="12" rx="6" fill="#6B7280"/>
+  <rect x="36" y="72" width="84" height="12" rx="6" fill="#6B7280"/>
+  <rect x="36" y="96" width="108" height="12" rx="6" fill="#6B7280"/>
+  <rect x="36" y="120" width="72" height="12" rx="6" fill="#6B7280"/>
+  <rect x="36" y="144" width="90" height="12" rx="6" fill="#6B7280"/>
+</svg>

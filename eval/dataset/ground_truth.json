@@ -1,0 +1,584 @@
+{
+  "dataset_version": "1.0.0",
+  "documents": [
+    {
+      "id": "doc_01_two_column",
+      "category": "two_column_vietnamese_formula",
+      "file": "doc_01_two_column.png",
+      "width": 1000,
+      "height": 1280,
+      "blocks": [
+        {
+          "type": "Title",
+          "bbox": [
+            40,
+            30,
+            960,
+            110
+          ],
+          "text": "# Kiến trúc OCR Đa Phương Thức Cho Tài Liệu Tiếng Việt",
+          "confidence": 0.96
+        },
+        {
+          "type": "Section-header",
+          "bbox": [
+            40,
+            140,
+            470,
+            190
+          ],
+          "text": "## 1. Tổng quan hệ thống",
+          "confidence": 0.96
+        },
+        {
+          "type": "Text",
+          "bbox": [
+            40,
+            205,
+            470,
+            520
+          ],
+          "text": "Hệ thống kết hợp YOLOv8 DocLayNet để phân vùng bố cục và mô hình VLM tương thích OpenAI để trích xuất Markdown chính xác.",
+          "confidence": 0.96
+        },
+        {
+          "type": "Text",
+          "bbox": [
+            40,
+            550,
+            470,
+            820
+          ],
+          "text": "Thuật toán sắp xếp thứ tự đọc tách các khối toàn trang và phân cụm cột trái sang phải để không trộn nội dung.",
+          "confidence": 0.96
+        },
+        {
+          "type": "Section-header",
+          "bbox": [
+            530,
+            140,
+            960,
+            190
+          ],
+          "text": "## 2. Công thức đánh giá",
+          "confidence": 0.96
+        },
+        {
+          "type": "Formula",
+          "bbox": [
+            530,
+            210,
+            960,
+            320
+          ],
+          "text": "$$F_1 = \\frac{2 \\cdot P \\cdot R}{P + R}$$",
+          "confidence": 0.96
+        },
+        {
+          "type": "Text",
+          "bbox": [
+            530,
+            350,
+            960,
+            620
+          ],
+          "text": "Xử lý bất đồng bộ bằng asyncio.gather và Semaphore giúp giảm độ trễ p95 đáng kể khi trang có nhiều khối nội dung.",
+          "confidence": 0.96
+        },
+        {
+          "type": "Page-footer",
+          "bbox": [
+            40,
+            1180,
+            960,
+            1240
+          ],
+          "text": "Trang 1 - Báo cáo kỹ thuật MoMo AI Layout OCR 2026",
+          "confidence": 0.96
+        }
+      ],
+      "reference_markdown": "# Kiến trúc OCR Đa Phương Thức Cho Tài Liệu Tiếng Việt\n\n## 1. Tổng quan hệ thống\n\nHệ thống kết hợp YOLOv8 DocLayNet để phân vùng bố cục và mô hình VLM tương thích OpenAI để trích xuất Markdown chính xác.\n\nThuật toán sắp xếp thứ tự đọc tách các khối toàn trang và phân cụm cột trái sang phải để không trộn nội dung.\n\n## 2. Công thức đánh giá\n\n$$F_1 = \\frac{2 \\cdot P \\cdot R}{P + R}$$\n\nXử lý bất đồng bộ bằng asyncio.gather và Semaphore giúp giảm độ trễ p95 đáng kể khi trang có nhiều khối nội dung.\n\nTrang 1 - Báo cáo kỹ thuật MoMo AI Layout OCR 2026"
+    },
+    {
+      "id": "doc_02_table_report",
+      "category": "table_financial_vietnamese",
+      "file": "doc_02_table_report.png",
+      "width": 1000,
+      "height": 1180,
+      "blocks": [
+        {
+          "type": "Title",
+          "bbox": [
+            40,
+            30,
+            960,
+            100
+          ],
+          "text": "# Báo Cáo Kết Quả Kinh Doanh Năm 2026",
+          "confidence": 0.95
+        },
+        {
+          "type": "Text",
+          "bbox": [
+            40,
+            120,
+            960,
+            210
+          ],
+          "text": "Bảng dưới đây tổng hợp doanh thu, chi phí vận hành và tốc độ tăng trưởng theo từng quý.",
+          "confidence": 0.95
+        },
+        {
+          "type": "Table",
+          "bbox": [
+            40,
+            240,
+            960,
+            620
+          ],
+          "text": "| Quý | Doanh thu (tỷ VND) | Chi phí (tỷ VND) | Tăng trưởng |\n| --- | --- | --- | --- |\n| Q1/2026 | 120.5 | 84.2 | +14.2% |\n| Q2/2026 | 138.0 | 91.0 | +18.5% |\n| Q3/2026 | 152.4 | 96.8 | +21.1% |\n| Q4/2026 | 175.0 | 105.5 | +24.8% |",
+          "confidence": 0.95
+        },
+        {
+          "type": "Section-header",
+          "bbox": [
+            40,
+            660,
+            960,
+            710
+          ],
+          "text": "## Nhận xét chính",
+          "confidence": 0.95
+        },
+        {
+          "type": "List-item",
+          "bbox": [
+            40,
+            725,
+            960,
+            785
+          ],
+          "text": "- Biên lợi nhuận gộp cải thiện liên tục qua 4 quý.",
+          "confidence": 0.95
+        },
+        {
+          "type": "List-item",
+          "bbox": [
+            40,
+            800,
+            960,
+            860
+          ],
+          "text": "- Doanh thu Q4 đạt mức cao nhất 175.0 tỷ VND.",
+          "confidence": 0.95
+        }
+      ],
+      "reference_markdown": "# Báo Cáo Kết Quả Kinh Doanh Năm 2026\n\nBảng dưới đây tổng hợp doanh thu, chi phí vận hành và tốc độ tăng trưởng theo từng quý.\n\n| Quý | Doanh thu (tỷ VND) | Chi phí (tỷ VND) | Tăng trưởng |\n| --- | --- | --- | --- |\n| Q1/2026 | 120.5 | 84.2 | +14.2% |\n| Q2/2026 | 138.0 | 91.0 | +18.5% |\n| Q3/2026 | 152.4 | 96.8 | +21.1% |\n| Q4/2026 | 175.0 | 105.5 | +24.8% |\n\n## Nhận xét chính\n\n- Biên lợi nhuận gộp cải thiện liên tục qua 4 quý.\n\n- Doanh thu Q4 đạt mức cao nhất 175.0 tỷ VND."
+    },
+    {
+      "id": "doc_03_vn_invoice",
+      "category": "vietnamese_vat_invoice",
+      "file": "doc_03_vn_invoice.png",
+      "width": 1000,
+      "height": 1280,
+      "blocks": [
+        {
+          "type": "Title",
+          "bbox": [
+            40,
+            30,
+            960,
+            100
+          ],
+          "text": "# HÓA ĐƠN GIÁ TRỊ GIA TĂNG",
+          "confidence": 0.97
+        },
+        {
+          "type": "Text",
+          "bbox": [
+            40,
+            120,
+            480,
+            175
+          ],
+          "text": "Số hóa đơn: HD-2026-0148",
+          "confidence": 0.97
+        },
+        {
+          "type": "Text",
+          "bbox": [
+            520,
+            120,
+            960,
+            175
+          ],
+          "text": "Ngày hóa đơn: 2026-12-14",
+          "confidence": 0.97
+        },
+        {
+          "type": "Text",
+          "bbox": [
+            40,
+            200,
+            960,
+            290
+          ],
+          "text": "Đơn vị bán hàng: Công ty Cổ phần Công nghệ MoMo AI\nMã số thuế: 0314159265",
+          "confidence": 0.97
+        },
+        {
+          "type": "Text",
+          "bbox": [
+            40,
+            310,
+            960,
+            400
+          ],
+          "text": "Đơn vị mua hàng: Công ty TNHH Thương mại Minh Phát\nMã số thuế: 0109876543",
+          "confidence": 0.97
+        },
+        {
+          "type": "Table",
+          "bbox": [
+            40,
+            430,
+            960,
+            740
+          ],
+          "text": "| STT | Tên hàng hóa, dịch vụ | Số lượng | Đơn giá | Thành tiền |\n| --- | --- | --- | --- | --- |\n| 1 | Gói API OCR Production | 2 | 5000000 | 10000000 |\n| 2 | Dịch vụ triển khai vLLM | 1 | 5000000 | 5000000 |",
+          "confidence": 0.97
+        },
+        {
+          "type": "Text",
+          "bbox": [
+            460,
+            770,
+            960,
+            880
+          ],
+          "text": "Cộng tiền hàng: 15.000.000 VND\nTiền thuế GTGT (10%): 1.500.000 VND",
+          "confidence": 0.97
+        },
+        {
+          "type": "Text",
+          "bbox": [
+            460,
+            900,
+            960,
+            975
+          ],
+          "text": "Tổng cộng tiền thanh toán: 16.500.000 VND",
+          "confidence": 0.97
+        }
+      ],
+      "reference_markdown": "# HÓA ĐƠN GIÁ TRỊ GIA TĂNG\n\nSố hóa đơn: HD-2026-0148\n\nNgày hóa đơn: 2026-12-14\n\nĐơn vị bán hàng: Công ty Cổ phần Công nghệ MoMo AI\nMã số thuế: 0314159265\n\nĐơn vị mua hàng: Công ty TNHH Thương mại Minh Phát\nMã số thuế: 0109876543\n\n| STT | Tên hàng hóa, dịch vụ | Số lượng | Đơn giá | Thành tiền |\n| --- | --- | --- | --- | --- |\n| 1 | Gói API OCR Production | 2 | 5000000 | 10000000 |\n| 2 | Dịch vụ triển khai vLLM | 1 | 5000000 | 5000000 |\n\nCộng tiền hàng: 15.000.000 VND\nTiền thuế GTGT (10%): 1.500.000 VND\n\nTổng cộng tiền thanh toán: 16.500.000 VND",
+      "extraction": {
+        "preset": "invoice",
+        "data": {
+          "invoice_number": "HD-2026-0148",
+          "invoice_date": "2026-12-14",
+          "seller_name": "Công ty Cổ phần Công nghệ MoMo AI",
+          "seller_tax_id": "0314159265",
+          "buyer_name": "Công ty TNHH Thương mại Minh Phát",
+          "buyer_tax_id": "0109876543",
+          "currency": "VND",
+          "subtotal": 15000000.0,
+          "tax_amount": 1500000.0,
+          "total_amount": 16500000.0,
+          "line_items": [
+            {
+              "description": "Gói API OCR Production",
+              "quantity": 2.0,
+              "unit_price": 5000000.0,
+              "amount": 10000000.0
+            },
+            {
+              "description": "Dịch vụ triển khai vLLM",
+              "quantity": 1.0,
+              "unit_price": 5000000.0,
+              "amount": 5000000.0
+            }
+          ]
+        },
+        "field_sources": {
+          "invoice_number": [
+            "B1"
+          ],
+          "invoice_date": [
+            "B2"
+          ],
+          "seller_name": [
+            "B3"
+          ],
+          "seller_tax_id": [
+            "B3"
+          ],
+          "buyer_name": [
+            "B4"
+          ],
+          "buyer_tax_id": [
+            "B4"
+          ],
+          "currency": [
+            "B7"
+          ],
+          "subtotal": [
+            "B6"
+          ],
+          "tax_amount": [
+            "B6"
+          ],
+          "total_amount": [
+            "B7"
+          ],
+          "line_items[0].description": [
+            "B5"
+          ],
+          "line_items[0].quantity": [
+            "B5"
+          ],
+          "line_items[0].unit_price": [
+            "B5"
+          ],
+          "line_items[0].amount": [
+            "B5"
+          ],
+          "line_items[1].description": [
+            "B5"
+          ],
+          "line_items[1].quantity": [
+            "B5"
+          ],
+          "line_items[1].unit_price": [
+            "B5"
+          ],
+          "line_items[1].amount": [
+            "B5"
+          ]
+        },
+        "expected_bboxes": {
+          "invoice_number": [
+            40,
+            120,
+            480,
+            175
+          ],
+          "invoice_date": [
+            520,
+            120,
+            960,
+            175
+          ],
+          "seller_name": [
+            40,
+            200,
+            960,
+            290
+          ],
+          "seller_tax_id": [
+            40,
+            200,
+            960,
+            290
+          ],
+          "buyer_name": [
+            40,
+            310,
+            960,
+            400
+          ],
+          "buyer_tax_id": [
+            40,
+            310,
+            960,
+            400
+          ],
+          "subtotal": [
+            460,
+            770,
+            960,
+            880
+          ],
+          "tax_amount": [
+            460,
+            770,
+            960,
+            880
+          ],
+          "total_amount": [
+            460,
+            900,
+            960,
+            975
+          ]
+        }
+      }
+    },
+    {
+      "id": "doc_04_vn_form",
+      "category": "vietnamese_admin_form",
+      "file": "doc_04_vn_form.png",
+      "width": 1000,
+      "height": 1100,
+      "blocks": [
+        {
+          "type": "Title",
+          "bbox": [
+            40,
+            30,
+            960,
+            100
+          ],
+          "text": "# ĐƠN ĐĂNG KÝ TÀI KHOẢN DOANH NGHIỆP",
+          "confidence": 0.96
+        },
+        {
+          "type": "Text",
+          "bbox": [
+            40,
+            125,
+            460,
+            175
+          ],
+          "text": "Mẫu số: MS-01/DKDN",
+          "confidence": 0.96
+        },
+        {
+          "type": "Text",
+          "bbox": [
+            520,
+            125,
+            960,
+            175
+          ],
+          "text": "Mã hồ sơ: HS-2026-8821",
+          "confidence": 0.96
+        },
+        {
+          "type": "Text",
+          "bbox": [
+            40,
+            210,
+            960,
+            270
+          ],
+          "text": "Họ và tên người đại diện: Nguyễn Minh Anh",
+          "confidence": 0.96
+        },
+        {
+          "type": "Text",
+          "bbox": [
+            40,
+            295,
+            960,
+            355
+          ],
+          "text": "Ngày nộp hồ sơ: 2026-12-14",
+          "confidence": 0.96
+        },
+        {
+          "type": "Text",
+          "bbox": [
+            40,
+            380,
+            960,
+            480
+          ],
+          "text": "Email liên hệ: minhanh@momoai.vn\nSố điện thoại: 0909123456",
+          "confidence": 0.96
+        }
+      ],
+      "reference_markdown": "# ĐƠN ĐĂNG KÝ TÀI KHOẢN DOANH NGHIỆP\n\nMẫu số: MS-01/DKDN\n\nMã hồ sơ: HS-2026-8821\n\nHọ và tên người đại diện: Nguyễn Minh Anh\n\nNgày nộp hồ sơ: 2026-12-14\n\nEmail liên hệ: minhanh@momoai.vn\nSố điện thoại: 0909123456",
+      "extraction": {
+        "preset": "form",
+        "data": {
+          "form_title": "ĐƠN ĐĂNG KÝ TÀI KHOẢN DOANH NGHIỆP",
+          "form_code": "MS-01/DKDN",
+          "applicant_name": "Nguyễn Minh Anh",
+          "date": "2026-12-14",
+          "reference_number": "HS-2026-8821",
+          "fields": {
+            "email": "minhanh@momoai.vn",
+            "phone": "0909123456"
+          }
+        },
+        "field_sources": {
+          "form_title": [
+            "B0"
+          ],
+          "form_code": [
+            "B1"
+          ],
+          "reference_number": [
+            "B2"
+          ],
+          "applicant_name": [
+            "B3"
+          ],
+          "date": [
+            "B4"
+          ],
+          "fields.email": [
+            "B5"
+          ],
+          "fields.phone": [
+            "B5"
+          ]
+        },
+        "expected_bboxes": {
+          "form_title": [
+            40,
+            30,
+            960,
+            100
+          ],
+          "form_code": [
+            40,
+            125,
+            460,
+            175
+          ],
+          "reference_number": [
+            520,
+            125,
+            960,
+            175
+          ],
+          "applicant_name": [
+            40,
+            210,
+            960,
+            270
+          ],
+          "date": [
+            40,
+            295,
+            960,
+            355
+          ],
+          "fields.email": [
+            40,
+            380,
+            960,
+            480
+          ],
+          "fields.phone": [
+            40,
+            380,
+            960,
+            480
+          ]
+        }
+      }
+    }
+  ],
+  "multipage_pdf": {
+    "id": "doc_05_multipage",
+    "file": "doc_05_multipage.pdf",
+    "page_doc_ids": [
+      "doc_01_two_column",
+      "doc_02_table_report",
+      "doc_03_vn_invoice"
+    ]
+  }
+}

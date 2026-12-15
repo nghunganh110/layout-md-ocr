@@ -1,0 +1,623 @@
+openapi: 3.1.0
+info:
+  title: layout-md-ocr API
+  description: Production two-stage document layout detection (YOLOv8 DocLayNet) +
+    stateless async VLM OCR, multi-page PDF conversion, and structured extraction
+    API.
+  version: 2.0.0
+paths:
+  /health:
+    get:
+      tags:
+      - Health
+      summary: Health
+      description: Liveness probe — returns 200 whenever the API process is alive.
+      operationId: health_health_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthResponse'
+  /ready:
+    get:
+      tags:
+      - Health
+      summary: Ready
+      description: Readiness probe — returns 200 only when the layout model is loaded
+        and ready.
+      operationId: ready_ready_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReadyResponse'
+  /api/objects:
+    post:
+      tags:
+      - OCR
+      summary: Predict Objects
+      operationId: predict_objects_api_objects_post
+      parameters:
+      - name: bbox_only
+        in: query
+        required: false
+        schema:
+          type: boolean
+          description: If true, only return bounding boxes without calling VLM
+          default: false
+          title: Bbox Only
+        description: If true, only return bounding boxes without calling VLM
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Body_predict_objects_api_objects_post'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ObjectsResponse'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/pdf:
+    post:
+      tags:
+      - PDF
+      summary: Predict Pdf
+      operationId: predict_pdf_api_pdf_post
+      parameters:
+      - name: bbox_only
+        in: query
+        required: false
+        schema:
+          type: boolean
+          description: If true, return layout bounding boxes only without calling
+            VLM
+          default: false
+          title: Bbox Only
+        description: If true, return layout bounding boxes only without calling VLM
+      - name: dpi
+        in: query
+        required: false
+        schema:
+          anyOf:
+          - type: integer
+            maximum: 300
+            minimum: 72
+          - type: 'null'
+          description: PDF rendering DPI (72-300)
+          title: Dpi
+        description: PDF rendering DPI (72-300)
+      - name: pages
+        in: query
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          description: Optional 1-based page selection, e.g. '1-3' or '1,3,5'
+          title: Pages
+        description: Optional 1-based page selection, e.g. '1-3' or '1,3,5'
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Body_predict_pdf_api_pdf_post'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PDFResponse'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/extract:
+    post:
+      tags:
+      - Extraction
+      summary: Extract Structured Data
+      operationId: extract_structured_data_api_extract_post
+      parameters:
+      - name: dpi
+        in: query
+        required: false
+        schema:
+          anyOf:
+          - type: integer
+            maximum: 300
+            minimum: 72
+          - type: 'null'
+          description: Rendering DPI when uploading a PDF
+          title: Dpi
+        description: Rendering DPI when uploading a PDF
+      - name: pages
+        in: query
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          description: Optional 1-based page selection when uploading a PDF
+          title: Pages
+        description: Optional 1-based page selection when uploading a PDF
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Body_extract_structured_data_api_extract_post'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExtractResponse'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+components:
+  schemas:
+    Body_extract_structured_data_api_extract_post:
+      properties:
+        file:
+          type: string
+          contentMediaType: application/octet-stream
+          title: File
+        preset:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Preset
+          description: 'Preset schema name: invoice, receipt, form, or id_document'
+        schema_json:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Schema Json
+          description: Custom JSON Schema string describing the desired output object
+      type: object
+      required:
+      - file
+      title: Body_extract_structured_data_api_extract_post
+    Body_predict_objects_api_objects_post:
+      properties:
+        file:
+          type: string
+          contentMediaType: application/octet-stream
+          title: File
+      type: object
+      required:
+      - file
+      title: Body_predict_objects_api_objects_post
+    Body_predict_pdf_api_pdf_post:
+      properties:
+        file:
+          type: string
+          contentMediaType: application/octet-stream
+          title: File
+      type: object
+      required:
+      - file
+      title: Body_predict_pdf_api_pdf_post
+    ExtractResponse:
+      properties:
+        preset:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Preset
+          description: Preset schema name if used
+        data:
+          additionalProperties: true
+          type: object
+          title: Data
+          description: Pydantic-validated extracted JSON data
+        fields:
+          items:
+            $ref: '#/components/schemas/FieldGrounding'
+          type: array
+          title: Fields
+          description: Per-field values annotated with grounded source bounding boxes
+        validation_status:
+          type: string
+          title: Validation Status
+          description: Pydantic validation status
+          default: valid
+        blocks:
+          items:
+            $ref: '#/components/schemas/IndexedBlock'
+          type: array
+          title: Blocks
+          description: Detected OCR blocks indexed by block_id
+        metadata:
+          $ref: '#/components/schemas/ProcessingMetadata'
+      type: object
+      required:
+      - data
+      - metadata
+      title: ExtractResponse
+    FieldGrounding:
+      properties:
+        field_path:
+          type: string
+          title: Field Path
+          description: Dot/index path to the extracted field
+        value:
+          title: Value
+          description: Validated field value
+        bbox:
+          anyOf:
+          - items:
+              type: integer
+            type: array
+          - type: 'null'
+          title: Bbox
+          description: Source bounding box [x1, y1, x2, y2] on the page
+        page:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Page
+          description: 1-based page number of the source block
+        block_id:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Block Id
+          description: Matched block identifier (e.g. 'B3')
+        source_text:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Source Text
+          description: Text snippet from the source block
+        match_method:
+          type: string
+          title: Match Method
+          description: 'Grounding provenance: ''vlm_block_ref'', ''text_grounding'',
+            or ''unmatched'''
+          default: unmatched
+      type: object
+      required:
+      - field_path
+      - value
+      title: FieldGrounding
+    HTTPValidationError:
+      properties:
+        detail:
+          items:
+            $ref: '#/components/schemas/ValidationError'
+          type: array
+          title: Detail
+      type: object
+      title: HTTPValidationError
+    HealthResponse:
+      properties:
+        status:
+          type: string
+          title: Status
+          description: Liveness status ('ok')
+        version:
+          type: string
+          title: Version
+          description: Service version
+      type: object
+      required:
+      - status
+      - version
+      title: HealthResponse
+    IndexedBlock:
+      properties:
+        type:
+          type: string
+          title: Type
+          description: Document element type (e.g., Text, Table, Picture)
+        bbox:
+          items:
+            type: integer
+          type: array
+          title: Bbox
+          description: Bounding box coordinates [x1, y1, x2, y2]
+        confidence:
+          anyOf:
+          - type: number
+          - type: 'null'
+          title: Confidence
+          description: Detection confidence score in [0, 1]
+        text:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Text
+          description: Extracted Markdown content for the region
+        order:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Order
+          description: 0-based reading order index on the page
+        page:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Page
+          description: 1-based page number (for multi-page documents)
+        block_id:
+          type: string
+          title: Block Id
+          description: Unique block ID referenced by field groundings
+      type: object
+      required:
+      - type
+      - bbox
+      - block_id
+      title: IndexedBlock
+    ObjectBlock:
+      properties:
+        type:
+          type: string
+          title: Type
+          description: Document element type (e.g., Text, Table, Picture)
+        bbox:
+          items:
+            type: integer
+          type: array
+          title: Bbox
+          description: Bounding box coordinates [x1, y1, x2, y2]
+        confidence:
+          anyOf:
+          - type: number
+          - type: 'null'
+          title: Confidence
+          description: Detection confidence score in [0, 1]
+        text:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Text
+          description: Extracted Markdown content for the region
+        order:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Order
+          description: 0-based reading order index on the page
+        page:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Page
+          description: 1-based page number (for multi-page documents)
+      type: object
+      required:
+      - type
+      - bbox
+      title: ObjectBlock
+    ObjectsResponse:
+      properties:
+        objects:
+          items:
+            $ref: '#/components/schemas/ObjectBlock'
+          type: array
+          title: Objects
+        markdown:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Markdown
+          description: Assembled Markdown content in reading order
+        metadata:
+          anyOf:
+          - $ref: '#/components/schemas/ProcessingMetadata'
+          - type: 'null'
+          description: Timings, block counts, and token usage metadata
+      type: object
+      required:
+      - objects
+      title: ObjectsResponse
+    PDFResponse:
+      properties:
+        page_count:
+          type: integer
+          minimum: 1.0
+          title: Page Count
+        pages:
+          items:
+            $ref: '#/components/schemas/PageResult'
+          type: array
+          title: Pages
+        markdown:
+          type: string
+          title: Markdown
+          description: Complete merged Markdown across all pages
+        metadata:
+          $ref: '#/components/schemas/ProcessingMetadata'
+      type: object
+      required:
+      - page_count
+      - pages
+      - markdown
+      - metadata
+      title: PDFResponse
+    PageResult:
+      properties:
+        page_number:
+          type: integer
+          minimum: 1.0
+          title: Page Number
+          description: 1-based page number
+        width:
+          type: integer
+          minimum: 1.0
+          title: Width
+          description: Rendered page width in pixels
+        height:
+          type: integer
+          minimum: 1.0
+          title: Height
+          description: Rendered page height in pixels
+        objects:
+          items:
+            $ref: '#/components/schemas/ObjectBlock'
+          type: array
+          title: Objects
+        markdown:
+          type: string
+          title: Markdown
+          description: Page Markdown assembled in reading order
+          default: ''
+      type: object
+      required:
+      - page_number
+      - width
+      - height
+      title: PageResult
+    ProcessingMetadata:
+      properties:
+        request_id:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Request Id
+          description: Correlation ID for this request
+        render_ms:
+          anyOf:
+          - type: number
+          - type: 'null'
+          title: Render Ms
+          description: PDF rendering time in ms
+        segmentation_ms:
+          type: number
+          title: Segmentation Ms
+          description: Layout segmentation time in ms
+          default: 0.0
+        vlm_ms:
+          type: number
+          title: Vlm Ms
+          description: VLM OCR / extraction wall time in ms
+          default: 0.0
+        total_ms:
+          type: number
+          title: Total Ms
+          description: End-to-end request processing time in ms
+          default: 0.0
+        block_count:
+          type: integer
+          minimum: 0.0
+          title: Block Count
+          description: Total detected layout blocks
+          default: 0
+        ocr_block_count:
+          type: integer
+          minimum: 0.0
+          title: Ocr Block Count
+          description: Blocks sent to VLM OCR
+          default: 0
+        page_count:
+          anyOf:
+          - type: integer
+            minimum: 1.0
+          - type: 'null'
+          title: Page Count
+          description: Number of pages processed
+        token_usage:
+          $ref: '#/components/schemas/TokenUsage'
+      type: object
+      title: ProcessingMetadata
+    ReadyResponse:
+      properties:
+        status:
+          type: string
+          title: Status
+          description: Readiness status ('ready' or 'not_ready')
+        version:
+          type: string
+          title: Version
+          description: Service version
+        segmentator_loaded:
+          type: boolean
+          title: Segmentator Loaded
+          description: Whether YOLO segmentator weights are loaded
+        vlm_configured:
+          type: boolean
+          title: Vlm Configured
+          description: Whether VLM base URL & model are configured
+        detail:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Detail
+          description: Optional diagnostic reason if not ready
+      type: object
+      required:
+      - status
+      - version
+      - segmentator_loaded
+      - vlm_configured
+      title: ReadyResponse
+    TokenUsage:
+      properties:
+        prompt_tokens:
+          type: integer
+          minimum: 0.0
+          title: Prompt Tokens
+          default: 0
+        completion_tokens:
+          type: integer
+          minimum: 0.0
+          title: Completion Tokens
+          default: 0
+        total_tokens:
+          type: integer
+          minimum: 0.0
+          title: Total Tokens
+          default: 0
+      type: object
+      title: TokenUsage
+    ValidationError:
+      properties:
+        loc:
+          items:
+            anyOf:
+            - type: string
+            - type: integer
+          type: array
+          title: Location
+        msg:
+          type: string
+          title: Message
+        type:
+          type: string
+          title: Error Type
+        input:
+          title: Input
+        ctx:
+          type: object
+          title: Context
+      type: object
+      required:
+      - loc
+      - msg
+      - type
+      title: ValidationError
